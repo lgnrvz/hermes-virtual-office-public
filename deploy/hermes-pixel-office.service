@@ -1,0 +1,21 @@
+[Unit]
+Description=Hermes Pixel Office (dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# %h is the user's home. scripts/install-systemd.sh rewrites these paths to
+# wherever the repository actually lives on this machine.
+WorkingDirectory=%h/repos/hermes-virtual-office-public
+Environment=NODE_ENV=production
+Environment=PORT=8802
+Environment=HOST=127.0.0.1
+# Optional local overrides (PORT, HOST, ...):
+EnvironmentFile=-%h/repos/hermes-virtual-office-public/.env
+ExecStart=/usr/bin/env node %h/repos/hermes-virtual-office-public/server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

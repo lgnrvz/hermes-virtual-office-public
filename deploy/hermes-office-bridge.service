@@ -1,0 +1,20 @@
+[Unit]
+Description=Hermes -> Hermes Pixel Office bridge (state.db + delegation logs -> office API)
+After=network-online.target hermes-pixel-office.service
+Wants=network-online.target hermes-pixel-office.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/repos/hermes-virtual-office-public
+Environment=HERMES_HOME=%h/.hermes
+Environment=OFFICE_URL=http://127.0.0.1:8802
+Environment=POLL_INTERVAL=1.5
+Environment=IDLE_LINGER=300
+Environment=REHYDRATE_RECENT=3
+Environment=REHYDRATE_MAX_AGE=21600
+ExecStart=/usr/bin/env python3 %h/repos/hermes-virtual-office-public/bridge/hermes_office_bridge.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
